@@ -5,13 +5,16 @@
 **Live captions in the browser, plus one button that tells you what you just missed when your focus drifted in a lecture. For students with ADHD, auditory processing differences, hearing loss, and anyone learning in a second language.**
 
 [![Live demo](https://img.shields.io/badge/demo-rewind--tawny.vercel.app-ffb547?style=flat-square)](https://rewind-tawny.vercel.app)
+[![Video](https://img.shields.io/badge/video-1%3A49-ff0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/Oi-k8eXSJcs)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs)](https://nextjs.org)
 [![Lighthouse accessibility](https://img.shields.io/badge/Lighthouse%20accessibility-100-0cce6b?style=flat-square&logo=lighthouse&logoColor=white)](#accessibility-and-inclusive-design)
 [![AI](https://img.shields.io/badge/AI-Meta%20Muse%20Spark-0467df?style=flat-square&logo=meta&logoColor=white)](https://ai.developer.meta.com/docs/)
-[![Hack4Service: AccessHack](https://img.shields.io/badge/Hack4Service-AccessHack-7a5cff?style=flat-square)](https://devpost.com)
+[![Hack4Service: AccessHack](https://img.shields.io/badge/Hack4Service-AccessHack-7a5cff?style=flat-square)](https://devpost.com/software/rewind-7j4cdp)
 
 - **[Live demo](https://rewind-tawny.vercel.app)**: runs in the browser, no install, no account. The sample lecture works without a microphone.
 - **[Open the app directly](https://rewind-tawny.vercel.app/live?demo=1)**: starts the sample lecture straight away
+- **[Demo video](https://youtu.be/Oi-k8eXSJcs)**: 1 minute 49 seconds
+- **[Devpost submission](https://devpost.com/software/rewind-7j4cdp)**: write-up and gallery
 - Built during **Hack4Service: AccessHack** (Devpost, December 2026)
 
 ## The problem (Impact and relevance)
