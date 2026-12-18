@@ -24,7 +24,7 @@ Captioning tools exist, but a wall of transcript is hard to scan when you are al
 
 ## What it does
 
-You open Rewind on a laptop in class and press "Listen with mic". Live captions appear as the teacher speaks. When you realise you drifted, you press the big **I drifted** button (or Space). About two seconds later a card appears with what you missed in two or three short points, one sentence on what the teacher is talking about right now, and plain meanings for the hard words from that part. The missed part of the transcript is highlighted, and clicking the card scrolls back to it.
+You open Rewind on a laptop in class and press "Listen with mic". Live captions appear as the teacher speaks. When you realise you drifted, you press the big **I drifted** button (or Space). Two to four seconds later (2.5 s in my test on the live site) a card appears with what you missed in two or three short points, one sentence on what the teacher is talking about right now, and plain meanings for the hard words from that part. The missed part of the transcript is highlighted, and clicking the card scrolls back to it.
 
 <p align="center"><img src="docs/screens/02-catch-up.png" alt="Rewind live view with captions on the left and a catch-up card on the right" width="90%"></p>
 
@@ -102,11 +102,13 @@ npm run dev                  # http://localhost:3000
 
 ## Problems I ran into
 
-Chrome's speech recognition stops by itself after a few seconds of silence, which looked like the app freezing whenever the teacher paused. The recogniser now restarts in its `onend` handler for as long as the user still wants captions.
+Chrome's speech recognition ends a session by itself after a stretch of silence, so a pause in the lecture would silently stop the captions. The recogniser restarts in its `onend` handler for as long as the user still wants captions.
 
-The model sometimes wrapped its JSON in extra text. The route now cuts out the outermost `{...}`, checks the fields, trims bullets and terms to the limits, and falls back to the offline summary instead of showing an error to someone who is already stressed.
+My first test call to Muse Spark came back with an empty message. Muse Spark reasons before it answers, and the token limit was used up by reasoning tokens before it wrote anything. The route now asks for `reasoning_effort: "low"` with a 1500-token budget, which brought a catch-up down to about 2.5 to 4 seconds. I also tried Muse Spark 1.3; it wrote slightly tighter bullets but took about 6 seconds, which is too slow for someone trying to rejoin a lecture.
 
-Next.js 16 with cache components rejected the `runtime` segment option and made the live page dynamic because it read `searchParams`. I removed the option and read the `?demo=1` flag on the client, so the page is fully static and only `/api/recap` runs on the server.
+A summary that fails should never leave a stressed student with an error message. The route cuts out the outermost `{...}` from the reply, checks every field, trims bullets and terms to the limits, and falls back to the offline summary on any error or after 20 seconds.
+
+The build failed on Next.js 16 because the `runtime` segment option is not allowed with cache components. I removed it, and I read the `?demo=1` flag on the client instead of through `searchParams`, so both pages are static and only `/api/recap` runs on the server.
 
 ## Limitations
 
