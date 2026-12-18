@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0f1420;
+  --panel: #161d2c;
+  --panel-2: #1d2638;
+  --line: #2a3550;
+  --ink: #e9edf5;
+  --muted: #a3aec4;
+  --accent: #ffb547;
+  --accent-ink: #1a1203;
+  --mark: rgba(255, 181, 71, 0.16);
+  --ok: #7ad7a8;
+  --caption-size: 1.375rem;
+  --caption-leading: 1.7;
+}
+
+[data-theme="paper"] {
+  --bg: #f6f1e7;
+  --panel: #fffaf0;
+  --panel-2: #efe6d4;
+  --line: #d9ccb2;
+  --ink: #23201a;
+  --muted: #5e564a;
+  --accent: #b4540a;
+  --accent-ink: #ffffff;
+  --mark: rgba(180, 84, 10, 0.12);
+  --ok: #1f7a4d;
+}
+
+[data-theme="contrast"] {
+  --bg: #000000;
+  --panel: #000000;
+  --panel-2: #111111;
+  --line: #ffffff;
+  --ink: #ffffff;
+  --muted: #e6e6e6;
+  --accent: #ffe600;
+  --accent-ink: #000000;
+  --mark: rgba(255, 230, 0, 0.22);
+  --ok: #00ff9c;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-atkinson);
+  --font-display: var(--font-fraunces);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg);
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-atkinson), system-ui, sans-serif;
+}
+
+[data-font="lexend"] {
+  font-family: var(--font-lexend), system-ui, sans-serif;
+}
+[data-font="system"] {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.caption {
+  font-size: var(--caption-size);
+  line-height: var(--caption-leading);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.wave span {
+  display: inline-block;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: wave 1.1s ease-in-out infinite;
+}
+
+[data-motion="reduce"] *,
+[data-motion="reduce"] *::before,
+[data-motion="reduce"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
